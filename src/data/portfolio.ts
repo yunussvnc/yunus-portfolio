@@ -5,7 +5,7 @@ export const profile = {
   email: 'yunusemree.sevinc@gmail.com',
   github: 'https://github.com/yunussvnc',
   linkedin: 'https://linkedin.com/in/sevinç-yunusemre-23a926257/',
-  resumePath: '/resume.html',
+  resumePath: '/Yunusemre_Sevinc_CV_ATS_Guncel.pdf',
   photoPath: '/profile-photo.jpg',
   summary:
     'Backend-focused Software Engineer with production experience building scalable RESTful APIs with FastAPI, PostgreSQL schema design, and Redis-backed performance optimization. I build reliable systems with layered architecture (Repository, Observer) principles and test-driven development (352-test suite).',
