@@ -1,28 +1,27 @@
-# Personal Portfolio Site
+# Yunusemre Sevinç — Portfolio
 
-React + TypeScript + Tailwind CSS portfolio site for Yunusemre Sevinc.
+Live portfolio: https://yunus-portfolio-alpha.vercel.app
 
-## Sections
+A product-focused portfolio for software engineering work across AI/RAG, backend systems, full-stack applications, computer vision, voice experiences and data products.
 
-- Home
-- Projects
-- About
-- Contact
+## What changed
 
-## Local Development
+- Selected eight strongest projects from the GitHub account with repository links and implementation notes.
+- Added browser-based interactive concept demos for projects without a public production deployment.
+- Clearly labels simulated previews so they are not mistaken for live APIs or production ML services.
+- Added measurable project evidence including AsEmOs Precision@3 / F1, the 352-test suite, and the football data pipeline scale.
+- Added a resume link and a contact-focused layout for recruiter review.
+
+## Local development
 
 ```bash
-npm install
+npm ci
 npm run dev
 ```
 
-## Production Build
+Build and quality checks:
 
 ```bash
 npm run build
-npm run preview
+npm run lint
 ```
-
-## Deployment
-
-The project is ready for static deployment on Vercel, Netlify, or GitHub Pages. For Vercel-style SPA hosting, `vercel.json` includes a rewrite to `index.html`.

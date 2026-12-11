@@ -1,6 +1,9 @@
+import { useState } from 'react'
 import { experience, profile, projects, skills, stats, strengths } from './data/portfolio'
 
 function App() {
+  const [activeDemo, setActiveDemo] = useState<(typeof projects)[number] | null>(null)
+
   return (
     <div className="min-h-screen bg-slate-50 text-slate-900">
       <div className="absolute inset-x-0 top-0 -z-10 h-[520px] bg-[radial-gradient(circle_at_top_left,_rgba(59,130,246,0.18),_transparent_36%),radial-gradient(circle_at_top_right,_rgba(20,184,166,0.16),_transparent_32%)]" />
@@ -217,14 +220,13 @@ function App() {
                         View repository
                       </a>
                       {project.demo ? (
-                        <a
-                          href={project.demo}
-                          target="_blank"
-                          rel="noreferrer"
-                          className="rounded-full border border-slate-300 px-5 py-2.5 text-sm font-semibold text-slate-700 transition hover:border-slate-500 hover:text-slate-950"
+                        <button
+                          type="button"
+                          onClick={() => setActiveDemo(project)}
+                          className="rounded-full border border-blue-300 bg-blue-50 px-5 py-2.5 text-sm font-semibold text-blue-800 transition hover:border-blue-500 hover:bg-blue-100"
                         >
-                          View demo
-                        </a>
+                          Launch interactive demo
+                        </button>
                       ) : (
                         <span className="rounded-full border border-dashed border-slate-300 px-5 py-2.5 text-sm font-medium text-slate-500">
                           GitHub source available
@@ -310,7 +312,54 @@ function App() {
             </div>
           </div>
         </section>
+        {activeDemo ? <DemoModal project={activeDemo} onClose={() => setActiveDemo(null)} /> : null}
       </main>
+    </div>
+  )
+}
+
+type DemoModalProps = {
+  project: (typeof projects)[number]
+  onClose: () => void
+}
+
+function DemoModal({ project, onClose }: DemoModalProps) {
+  const demoContent: Record<string, { eyebrow: string; title: string; body: string; items: string[] }> = {
+    AsEmOs: { eyebrow: 'RAG recommendation preview', title: 'Find a place by intent, not only by category.', body: 'A deterministic browser-only preview of the recommendation flow. The production architecture remains available in the linked repository.', items: ['Search: “quiet coffee for a first date under 500 TL”', 'Semantic match: 92% Precision@3', 'Signals: atmosphere · budget · location · opening hours'] },
+    'Futbol Analiz ve Tahmin Platformu': { eyebrow: 'Prediction workspace preview', title: 'Compare form, xG-like signals, and model confidence.', body: 'A safe, static product walkthrough of the analytics surface. It does not fetch live odds or provide betting advice.', items: ['Fenerbahçe 2–1 Trabzonspor', 'Model confidence: 68%', 'Features: recent form · home advantage · historical matchup'] },
+    'Klinik Karaciğer Asistanı': { eyebrow: 'Educational assistant preview', title: 'Ask a health question and see safety-first framing.', body: 'Educational UI preview only, not medical advice and not a live clinical service.', items: ['Question: “ALT yüksekliği ne anlama gelebilir?”', 'Response style: explain terms · list missing context · recommend clinician review', 'Safety layer: no diagnosis, no treatment prescription'] },
+    'AI Company OS': { eyebrow: 'Operations board preview', title: 'Turn company goals into visible work queues.', body: 'The demo shows the product surface for goals, queued tasks, and worker status without exposing private credentials or a live backend.', items: ['Goal: Ship portfolio refresh', 'Queue: README updates · demo QA · CV export', 'Worker status: 3 completed · 1 in progress'] },
+    'AI Financial Prediction System': { eyebrow: 'Market analytics preview', title: 'Read signals with context, not hype.', body: 'A deterministic dashboard preview for the repository’s market-analysis concept. It is not investment advice and uses illustrative values.', items: ['BIST 30 · RSI 54.2 · MACD positive crossover', 'Trend: neutral-to-positive', 'Risk note: model output is uncertain and requires independent research'] },
+    'Neokreatif SEO Tools': { eyebrow: 'SEO report preview', title: 'Convert page signals into an action list.', body: 'The demo simulates a quick audit report so visitors can understand the product flow before opening the source code.', items: ['Performance: 82/100', 'Findings: missing meta description · oversized hero image', 'Next action: compress image and add descriptive metadata'] },
+    'GoKurs / Go Learning Platform': { eyebrow: 'Go learning preview', title: 'Learn one concept, run one example, keep progress.', body: 'A lightweight lesson interaction inspired by the repository’s 17-day curriculum and cookie-based progress model.', items: ['Day 04: HTTP handlers', 'Example: net/http → http.HandleFunc', 'Progress: 4/17 lessons unlocked'] },
+    'Ayasofya Voice Guide': { eyebrow: 'Voice experience preview', title: 'A cultural guide that starts with a question.', body: 'This concept preview communicates the voice-first interaction without requiring browser microphone permissions.', items: ['Prompt: “Ayasofya’nın tarihini kısaca anlatır mısın?”', 'Mode: short narrated answer', 'Services: voice assistant integration in the source repository'] },
+    IdentiPlant: { eyebrow: 'Computer vision preview', title: 'Classify a plant image with confidence context.', body: 'A visual recognition concept demo for the plant-classification project. Upload is intentionally not connected to a model in this static portfolio preview.', items: ['Predicted class: Monstera deliciosa', 'Confidence: 91%', 'Model: ResNet50 transfer learning'] },
+  }
+  const content = demoContent[project.name] ?? { eyebrow: 'Interactive project preview', title: project.name, body: 'A browser-only preview of the project idea and user flow.', items: project.results }
+
+  return (
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/60 p-5 backdrop-blur-sm" role="dialog" aria-modal="true" aria-label={`${project.name} demo`}>
+      <div className="w-full max-w-xl overflow-hidden rounded-[2rem] bg-white shadow-2xl">
+        <div className={`p-8 text-white ${project.visualClass}`}>
+          <div className="flex items-start justify-between gap-6">
+            <div>
+              <p className="text-xs font-semibold uppercase tracking-[0.25em] text-white/70">{content.eyebrow}</p>
+              <h2 className="mt-4 text-3xl font-semibold tracking-tight">{content.title}</h2>
+            </div>
+            <button type="button" onClick={onClose} className="rounded-full border border-white/30 px-3 py-1 text-sm text-white hover:bg-white/10" aria-label="Close demo">Close</button>
+          </div>
+        </div>
+        <div className="space-y-6 p-8">
+          <p className="leading-7 text-slate-600">{content.body}</p>
+          <div className="space-y-3">
+            {content.items.map((item) => <div key={item} className="rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm font-medium text-slate-800">{item}</div>)}
+          </div>
+          <div className="flex flex-wrap gap-3">
+            <a href={project.github} target="_blank" rel="noreferrer" className="rounded-full bg-slate-950 px-5 py-2.5 text-sm font-semibold text-white hover:bg-slate-800">Open source repository</a>
+            <button type="button" onClick={onClose} className="rounded-full border border-slate-300 px-5 py-2.5 text-sm font-semibold text-slate-700 hover:border-slate-500">Back to projects</button>
+          </div>
+        </div>
+      </div>
     </div>
   )
 }
